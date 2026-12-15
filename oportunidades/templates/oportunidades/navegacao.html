@@ -1,0 +1,12 @@
+  <aside>
+    <div class="marca" role="img" aria-label="Job Search">
+      <span class="monograma" aria-hidden="true"><strong>J</strong>S</span>
+      <span class="nome-marca" aria-hidden="true"><strong>Job</strong> Search</span>
+    </div>
+    <nav aria-label="Principal">
+      <a href="{% url 'home' %}"{% if pagina_ativa == "home" %} aria-current="page"{% endif %}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg><span>Home</span></a>
+      <a href="{% url 'curriculo' %}"{% if pagina_ativa == "curriculo" %} aria-current="page"{% endif %}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2H15L20 7V22H5Z M9 11H16M9 15H16"/></svg><span>Currículo</span></a>
+      <button disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5H22V19H2Z M2 6 12 13 22 6"/></svg><span>E-mail</span><small>Em breve</small></button>
+      <button disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7H8M13 7H21M3 17H13M18 17H21"/><circle cx="10" cy="7" r="2.5"/><circle cx="16" cy="17" r="2.5"/></svg><span>Configurações</span><small>Em breve</small></button>
+    </nav>
+  </aside>

@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Job Search</title>
+  <link rel="stylesheet" href="{% static 'oportunidades/home.css' %}">
+  <script defer src="{% static 'oportunidades/home.js' %}"></script>
+</head>
+<body>
+  {% include "oportunidades/navegacao.html" with pagina_ativa="home" only %}
+  <main>
+    <header>
+      <span>Dados fictícios de demonstração</span>
+      <h1>Meu painel de estágios</h1>
+      Engenharia de Software · Jaraguá do Sul, SC
+    </header>
+    {% for secao in secoes %}
+      <section class="{{ secao.id }}" aria-labelledby="{{ secao.id }}">
+        <div class="barra">
+          <h2 id="{{ secao.id }}">{{ secao.titulo }} <small>{{ secao.cards|length }}</small></h2>
+          <button class="todas" aria-expanded="false" aria-controls="lista-{{ secao.id }}">Ver todas</button>
+          <button class="anterior" aria-label="Anterior em {{ secao.titulo }}">‹</button>
+          <button class="proxima" aria-label="Próxima em {{ secao.titulo }}">›</button>
+        </div>
+        <div class="lista" id="lista-{{ secao.id }}">
+          {% for vaga in secao.cards %}
+            {% include "oportunidades/card.html" %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  </main>
+</body>
+</html>

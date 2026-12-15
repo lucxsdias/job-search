@@ -1,0 +1,50 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Currículo | Job Search</title>
+  <link rel="stylesheet" href="{% static 'oportunidades/home.css' %}">
+  <link rel="stylesheet" href="{% static 'oportunidades/curriculo.css' %}">
+  <script defer src="{% static 'oportunidades/curriculo.js' %}"></script>
+</head>
+<body>
+  {% include "oportunidades/navegacao.html" with pagina_ativa="curriculo" only %}
+  <main>
+    <header>
+      <a class="voltar" href="{% url 'home' %}">← Voltar à Home</a>
+      <h1>Currículo</h1>
+      Edite seu currículo base.
+    </header>
+    <form class="curriculo-form" method="post" novalidate>
+      {% csrf_token %}
+      {% if salvo %}<p class="confirmacao" role="status">Currículo salvo com sucesso.</p>{% endif %}
+      {% if formulario.errors or projetos.non_form_errors or projetos.total_error_count %}
+        <p class="erro-curriculo" role="alert">Revise os campos indicados abaixo.</p>
+      {% endif %}
+      <section class="painel-curriculo" aria-labelledby="dados-pessoais">
+        <h2 id="dados-pessoais">Dados do currículo</h2>
+        <p>Preencha os campos que quiser salvar agora.</p>
+        {{ formulario.as_div }}
+      </section>
+      <section class="painel-curriculo" aria-labelledby="titulo-projetos">
+        <h2 id="titulo-projetos">Projetos</h2>
+        <p>Ao incluir um projeto, preencha os três campos.</p>
+        {{ projetos.management_form }}
+        {{ projetos.non_form_errors }}
+        <div id="lista-projetos">
+          {% for projeto in projetos %}
+            {% include "oportunidades/projeto_form.html" with projeto=projeto only %}
+          {% endfor %}
+        </div>
+        <template id="modelo-projeto">
+          {% include "oportunidades/projeto_form.html" with projeto=projetos.empty_form only %}
+        </template>
+        <button type="button" class="adicionar-projeto" id="adicionar-projeto" hidden>+ Adicionar projeto</button>
+      </section>
+      <button type="submit" class="salvar-curriculo">Salvar currículo</button>
+    </form>
+  </main>
+</body>
+</html>

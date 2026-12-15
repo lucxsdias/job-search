@@ -1,0 +1,220 @@
+:root {
+  color-scheme: dark;
+  --fundo: #060b14;
+  --fundo-secundario: #0b1830;
+  --petroleo: #104760;
+  --luz: #24609a;
+  --cartao: #101114;
+  --cobalto: #224d91;
+  --azul: #82b4ff;
+  --texto: #edf3ff;
+  --secundario: #b4c2d8;
+  --destaque: #183762;
+  --borda: rgb(255 255 255 / 15%);
+  --borda-menu: rgb(255 255 255 / 42%);
+  --borda-campo: #55769f;
+  --reflexo: rgb(255 255 255 / 12%);
+  --sombra: #02071255;
+  --mascara: #020712cc;
+  --erro: #ffb6be;
+  --erro-fundo: #481e30;
+  --sucesso: #98efd6;
+  --sucesso-fundo: #0b3939;
+  --vidro: 52%;
+  --vidro-menu: 62%;
+  --desfoque: 18px;
+  --largura-menu: 72px;
+  --margem: 20px;
+  --duracao: 180ms;
+}
+
+* { box-sizing: border-box; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--texto);
+  background:
+    linear-gradient(140deg, transparent 16%, var(--petroleo) 28%, var(--luz) 30%, transparent 33%),
+    linear-gradient(140deg, transparent 62%, var(--petroleo) 71%, transparent 74%),
+    radial-gradient(ellipse at 75% 90%, var(--petroleo), transparent 52%),
+    linear-gradient(125deg, var(--fundo-secundario), var(--fundo) 70%);
+  background-attachment: fixed;
+  font: 15px/1.5 system-ui, sans-serif;
+}
+button, a { color: inherit; font: inherit; cursor: pointer; text-decoration: none; }
+button { border: 0; background: none; padding: 0; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+svg { width: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+aside, header, article, .painel-curriculo, dialog {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  box-shadow: inset 0 1px var(--reflexo), 0 10px 30px var(--sombra);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  aside, header, article, .painel-curriculo {
+    background-color: rgb(0 0 0 / var(--vidro));
+    -webkit-backdrop-filter: blur(var(--desfoque));
+    backdrop-filter: blur(var(--desfoque));
+  }
+  aside { --vidro: var(--vidro-menu); }
+}
+aside {
+  min-width: 0;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  padding: 24px 9px;
+  border-radius: 20px;
+}
+.marca {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  overflow: hidden;
+  padding-bottom: 20px;
+  font: 400 26px/1.25 system-ui, sans-serif;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+.marca span { grid-area: 1 / 1; }
+.monograma { display: none; }
+.nome-marca { padding-inline: 12px; }
+.marca strong { font-weight: 800; }
+nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+nav > * {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  position: relative;
+  align-items: center;
+  padding: 14px 0;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+nav svg { flex: none; width: 20px; margin-inline: 16px; }
+nav button:disabled { color: var(--secundario); }
+nav small { margin: 0 8px 0 auto; font-size: 10px; font-weight: 400; }
+nav a:hover { background: var(--destaque); }
+nav a[aria-current="page"] { background: var(--cobalto); font-weight: 700; }
+nav a[aria-current]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 4px;
+  height: 20px;
+  background: var(--azul);
+  border-radius: 4px;
+}
+
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  body {
+    display: grid;
+    grid-template-columns: var(--largura-menu) minmax(0, 1fr);
+    column-gap: 22px;
+    padding: var(--margem);
+    transition: grid-template-columns var(--duracao) ease-out;
+  }
+  body:has(> aside:is(:hover, :focus-within)) { --largura-menu: 236px; }
+  aside {
+    position: sticky;
+    top: var(--margem);
+    align-self: start;
+    height: calc(100dvh - 2 * var(--margem));
+    transition: border-color var(--duracao);
+  }
+  aside:is(:hover, :focus-within) { border-color: var(--borda-menu); }
+  .monograma { display: block; text-align: center; }
+  .marca span, nav span, nav small { transition: opacity var(--duracao); }
+  aside:is(:hover, :focus-within) .monograma,
+  aside:not(:hover, :focus-within) :is(.nome-marca, nav span, nav small) { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --duracao: 0ms; }
+}
+main { min-width: 0; }
+header {
+  background-image: url("serra.svg");
+  background-position: right bottom;
+  background-size: min(46%, 460px) auto;
+  background-repeat: no-repeat;
+  padding: 24px 28px;
+  color: var(--texto);
+  border-radius: 18px;
+}
+header span { font-size: 12px; font-weight: 650; color: var(--azul); }
+h1, h2, h3 { margin: 0; line-height: 1.25; letter-spacing: -.035em; color: var(--texto); }
+h1 { margin: 5px 0; font-size: clamp(25px, 2.4vw, 36px); }
+section { --colunas: 3; margin-top: 30px; }
+
+.barra, h2, .empresa, .local, .abrir { display: flex; align-items: center; gap: 9px; }
+.barra { margin-bottom: 14px; }
+h2 { font-size: 22px; margin-right: auto; }
+h2 small, .empresa small { font-size: 12px; border-radius: 20px; padding: 4px 10px; letter-spacing: 0; }
+h2 small, .abrir, .movimento { color: var(--azul); background: var(--destaque); }
+.todas, .abrir { color: var(--azul); font-weight: 650; font-size: 14px; }
+.todas { margin-right: 8px; }
+.todas:hover { text-decoration: underline; }
+.anterior, .proxima, .fechar {
+  width: 36px; height: 36px; border: 1px solid var(--borda); border-radius: 10px;
+  background: var(--cartao); font: 24px/1 Arial;
+}
+.barra button:disabled { opacity: .4; }
+.barra button:enabled:hover, .fechar:hover { background: var(--destaque); }
+.lista { display: grid; grid-template-columns: repeat(var(--colunas), minmax(0, 1fr)); gap: 18px; }
+article {
+  padding: 21px;
+  border-radius: 16px; overflow-wrap: anywhere;
+}
+article:not([hidden]) { display: flex; flex-direction: column; }
+.empresa { font-weight: 600; font-size: 14px; }
+.empresa b { background: var(--cobalto); color: var(--texto); padding: 5px; text-align: center; width: 36px; border-radius: 10px; font-size: 18px; }
+.empresa small { margin-left: auto; background: var(--fundo-secundario); color: var(--secundario); font-weight: 500; }
+h3 { margin: 17px 0 5px; font-size: 20px; }
+.local, p, dd { color: var(--secundario); font-size: 14px; }
+.local { gap: 5px; }
+.local svg { width: 15px; }
+p { margin: 16px 0 20px; }
+.movimento { padding: 9px 12px; border-radius: 9px; }
+.movimento small, dialog small { display: block; }
+.abrir { margin-top: auto; padding: 9px 14px; border-radius: 9px; justify-content: space-between; }
+.abrir span { font-size: 20px; line-height: 1; }
+.abrir:hover { color: var(--cartao); background: var(--azul); }
+body:has(dialog[open]) { overflow: hidden; }
+dialog { width: min(540px, 94%); max-height: 88dvh; padding: 28px; border-radius: 20px; color: inherit; }
+dialog::backdrop { background: var(--mascara); }
+.fechar { float: right; position: sticky; top: 0; }
+dialog strong, dialog a { color: var(--azul); }
+dt, h4 { font-weight: 650; margin: 14px 0 3px; }
+dd { margin: 0; }
+ol { padding-left: 22px; margin-top: 6px; }
+dialog button:disabled { background: var(--fundo-secundario); color: var(--secundario); padding: 10px; width: 100%; border-radius: 8px; }
+dialog small { text-align: center; margin-top: 6px; }
+dialog a { display: block; margin-top: 12px; text-decoration: underline; }
+
+@media (max-width: 1180px) {
+  section { --colunas: 2; }
+  header { background-size: 38% auto; }
+}
+@media (max-width: 900px), (hover: none), (pointer: coarse) {
+  aside { margin: 12px 4vw 0; padding: 12px 8px; }
+  .marca { text-align: center; padding: 0 0 10px; font-size: 23px; }
+  nav { margin-top: 10px; grid-template-columns: 1fr 1fr 1fr 1.35fr; gap: 2px; }
+  nav > * { flex-direction: column; gap: 2px; padding: 8px 0; font-size: 12px; }
+  nav small { margin: 0; }
+  nav svg { margin: 0; }
+  nav a[aria-current]::before { left: auto; bottom: 7px; width: 20px; height: 3px; }
+  main { padding: 20px 4vw; }
+}
+@media (max-width: 640px) {
+  section { --colunas: 1; margin-top: 22px; }
+  header { padding: 18px 16px 55px; font-size: 14px; background-size: auto 56px; }
+  .barra { flex-wrap: wrap; gap: 6px; }
+  h2 { width: 100%; font-size: 20px; }
+  .todas { margin-right: auto; }
+  dialog { margin: auto 0 0; width: 100%; max-width: none; border-radius: 20px 20px 0 0; padding: 20px; }
+}
+
+@media (max-width: 370px) {
+  nav { grid-template-columns: repeat(2, 1fr); }
+}

@@ -1,0 +1,50 @@
+<article>
+  <div class="empresa">
+    <b aria-hidden="true">{{ vaga.empresa|first }}</b>
+    {{ vaga.empresa }}
+    <small>{{ vaga.modalidade|default:"Não informado" }}</small>
+  </div>
+  <h3>{{ vaga.cargo }}</h3>
+  <div class="local">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22Q4 14 4 10a8 8 0 1 1 16 0Q20 15 12 22Z"/><circle cx="12" cy="10" r="3"/></svg>
+    {{ vaga.local|default:"Não informado" }}
+  </div>
+  {% if vaga.historico %}
+    <p class="movimento">
+      <small>Última movimentação · {{ vaga.historico.0.0 }}</small>
+      <strong>{{ vaga.historico.0.1 }}</strong>
+    </p>
+  {% else %}
+    <p>{{ vaga.descricao|default:"Não informado" }}</p>
+  {% endif %}
+  <button class="abrir" aria-haspopup="dialog">Ver detalhes <span aria-hidden="true">→</span></button>
+  <dialog aria-label="{{ vaga.cargo }} em {{ vaga.empresa }}">
+    <button class="fechar" aria-label="Fechar detalhes" autofocus>×</button>
+    <strong>{{ vaga.empresa }}</strong>
+    <h3>{{ vaga.cargo }}</h3>
+    {% if vaga.historico %}
+      <h4>Histórico de movimentações</h4>
+      <ol>
+        {% for data, evento in vaga.historico %}
+          <li>{{ data }} · {{ evento }}</li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+    <dl>
+      <dt>Atividades</dt><dd>{{ vaga.atividades|default:"Não informado" }}</dd>
+      <dt>Requisitos</dt><dd>{{ vaga.requisitos|default:"Não informado" }}</dd>
+      <dt>Diferenciais</dt><dd>{{ vaga.diferenciais|default:"Não informado" }}</dd>
+      <dt>Jornada</dt><dd>{{ vaga.jornada|default:"Não informado" }}</dd>
+      <dt>Bolsa</dt><dd>{{ vaga.bolsa|default:"Não informado" }}</dd>
+      <dt>Prazo</dt><dd>{{ vaga.prazo|default:"Não informado" }}</dd>
+      <dt>Local</dt><dd>{{ vaga.local|default:"Não informado" }}</dd>
+    </dl>
+    {% if not vaga.historico %}
+      <button disabled>Gerar currículo para esta vaga</button>
+      <small>Disponível na próxima entrega</small>
+      {% if vaga.url_candidatura %}
+        <a href="{{ vaga.url_candidatura }}">Candidatar-se no site da empresa</a>
+      {% endif %}
+    {% endif %}
+  </dialog>
+</article>
